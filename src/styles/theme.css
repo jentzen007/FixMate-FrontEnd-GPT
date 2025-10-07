@@ -1,0 +1,83 @@
+/* =========================
+   FixMate Design Tokens — Navy & Sand
+   clean, trustworthy, AA contrast
+   ========================= */
+
+/* LIGHT */
+:root{
+  /* Text */
+  --ink:           #141519;  /* primary text */
+  --muted:         #6E737C;  /* secondary text */
+
+  /* Surfaces */
+  --surface:       #FFFFFF;  /* cards / inputs */
+  --surface-2:     #F7F5F1;  /* soft sections / app bg blocks */
+  --surface-3:     #EEEAE3;  /* subtle headers/strips */
+  --line:          #E6E0D7;  /* borders/dividers */
+
+  /* Brand (trusty navy) */
+  --brand:         #274C77;  /* primary button, links */
+  --brand-hover:   #1E3D60;  /* hover/active */
+  --accent-ink:    #FFFFFF;  /* text on brand */
+
+  /* Focus ring */
+  --focus:         #99C1FF;  /* accessible focus */
+
+  /* Page */
+  background: #F7F5F1;
+  color: var(--ink);
+
+  /* Status (optional) */
+  --success:       #2E7D32;
+  --success-ink:   #FFFFFF;
+  --warning:       #C77800;
+  --warning-ink:   #1B1305;
+  --danger:        #B42318;
+  --danger-ink:    #FFFFFF;
+
+  /* Optional design tokens */
+  --radius-sm: 12px;
+  --radius:    16px;
+  --radius-lg: 24px;
+  --shadow-1:  0 2px 12px rgba(0,0,0,.06);
+  --shadow-2:  0 8px 28px rgba(0,0,0,.08);
+  --ring:      0 0 0 3px color-mix(in oklab, var(--focus) 28%, transparent);
+}
+
+/* DARK */
+@media (prefers-color-scheme: dark){
+  :root{
+    /* Text */
+    --ink:           #E9EDF2;
+    --muted:         #A7AFBA;
+
+    /* Surfaces */
+    --surface:       #121419;
+    --surface-2:     #171B21;
+    --surface-3:     #1D232B;
+    --line:          #262D37;
+
+    /* Brand (lightened navy for contrast) */
+    --brand:         #8DB4E5;
+    --brand-hover:   #A5C4EB;
+    --accent-ink:    #0B0D11;
+
+    /* Focus */
+    --focus:         #6FA9FF;
+
+    background: #0F1318;
+    color: var(--ink);
+
+    --shadow-1: 0 2px 18px rgba(0,0,0,.55);
+    --shadow-2: 0 8px 36px rgba(0,0,0,.60);
+    --ring:     0 0 0 3px color-mix(in oklab, var(--focus) 35%, transparent);
+
+    /* Status (optional) */
+    --success:     #7AD27F;
+    --success-ink: #0B110C;
+    --warning:     #F2B463;
+    --warning-ink: #140E06;
+    --danger:      #FF7B72;
+    --danger-ink:  #120808;
+  }
+}

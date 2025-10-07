@@ -1,0 +1,873 @@
+/* =======================================================
+   FixMate — Premium Warm Theme
+   Light: Porcelain + Ember (peach/rose), darker/contrasty
+   Dark : Obsidian + Ember Rose (your preferred night)
+   ======================================================= */
+
+/* ------------ tokens (light) ------------ */
+:root{
+  /* text */
+  --ink:   #1E1917;
+  --muted: #7A6F69;
+
+  /* surfaces */
+  --surface:   #FFFFFF;
+  --surface-2: #F1E8E2; /* page */
+  --surface-3: #E9DFD9; /* hovers/strips */
+  --line:      #E2D7D0;
+
+  /* brand */
+  --brand:       #E06A34;
+  --brand-hover: #F08652;
+  --accent-ink:  #20120B;
+
+  /* focus */
+  --focus: #FFC56D;
+
+  /* radii / shadows */
+  --radius-sm: 12px;
+  --radius:    16px;
+  --radius-lg: 24px;
+  --shadow-1:  0 2px 14px rgba(0,0,0,.20);
+  --shadow-2:  0 10px 40px rgba(0,0,0,.25);
+
+  /* gradient lobes (light) */
+  --bg-lobeL:  #FFB06F;  --bg-lobeL-alpha: 34%;   /* apricot */
+  --bg-lobeR:  #B9865B;  --bg-lobeR-alpha: 26%;   /* bronze (replaces rose) */
+  --bg-bed1:   #E7D2C2;  --bg-bed1-alpha: 22%;    /* warm sand */
+  --bg-bed2:   #D8C2B1;  --bg-bed2-alpha: 14%;    /* soft clay */
+}
+
+/* ------------ tokens (dark) ------------ */
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:   #F6F1EB;
+    --muted: #D2C7BD;
+
+    --surface:   #15100E;
+    --surface-2: #0E0A08;
+    --surface-3: #1B1411;
+    --line:      #241B17;
+
+    --brand:       #FFAA6F;
+    --brand-hover: #FFC085;
+    --accent-ink:  #140B07;
+
+    --focus: #FFD792;
+
+    /* gradient lobes (dark) */
+    --bg-lobeL:  #FF9A57;  --bg-lobeL-alpha: 52%;
+    --bg-lobeR:  #EA7BA2;  --bg-lobeR-alpha: 40%;
+    --bg-bed1:   #1C120F;  --bg-bed1-alpha: 0%;
+    --bg-bed2:   #1C120F;  --bg-bed2-alpha: 0%;
+  }
+}
+
+/* -------- page defaults -------- */
+html, body, #root { height: 100%; }
+body { background: var(--surface-2); color: var(--ink); }
+
+/* =======================================================
+   BACKGROUND CANVAS
+   ======================================================= */
+.app-frame{
+  position: relative;
+  min-height: 100%;
+  isolation: isolate;
+
+  /* Light — higher-contrast, 40% darker feel */
+  background:
+    radial-gradient(120rem 56rem at -18% -28%,
+      color-mix(in oklab, var(--bg-lobeL) var(--bg-lobeL-alpha), transparent), transparent),
+    radial-gradient(110rem 52rem at 118% -18%,
+      color-mix(in oklab, var(--bg-lobeR) var(--bg-lobeR-alpha), transparent), transparent),
+    radial-gradient(50rem 24rem at 30% 110%,
+      color-mix(in oklab, var(--bg-bed1) var(--bg-bed1-alpha), transparent), transparent),
+    radial-gradient(66rem 30rem at 80% 120%,
+      color-mix(in oklab, var(--bg-bed2) var(--bg-bed2-alpha), transparent), transparent),
+    linear-gradient(180deg, var(--surface-2), var(--surface-2));
+}
+
+/* grain + vignette (light) */
+.app-frame::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  opacity:.045;
+  background: radial-gradient(#000 1px, transparent 1.2px) 0 0/6px 6px;
+  mix-blend-mode:multiply;
+}
+.app-frame::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(120% 80% at 50% -10%, transparent 68%, rgba(0,0,0,.055)),
+    radial-gradient(120% 80% at 50% 110%, transparent 68%, rgba(0,0,0,.05));
+}
+
+/* Dark canvas overrides */
+@media (prefers-color-scheme: dark){
+  .app-frame {
+    background:
+      /* Left lobe: ember orange */
+      radial-gradient(95rem 50rem at -14% -22%,
+        color-mix(in oklab, #FF9854 44%, transparent), transparent),
+
+      /* Right lobe: smoked copper (replaces wine/rose) */
+      radial-gradient(85rem 48rem at 116% -14%,
+        color-mix(in oklab, #B06D3C 30%, transparent), transparent),
+
+      /* Low bed to add depth without color cast */
+      radial-gradient(70rem 40rem at 50% 120%,
+        color-mix(in oklab, #0E0A08 65%, transparent), transparent),
+
+      /* Base */
+      linear-gradient(180deg, var(--surface-2), var(--surface-2));
+  }
+
+  /* keep grain a touch vivid in dark for texture */
+  .app-frame::before { opacity: .04; }
+
+  /* subtle vignette, no reddish tint */
+  .app-frame::after {
+    background:
+      radial-gradient(120% 80% at 50% -10%, transparent 62%, rgba(0,0,0,.18)),
+      radial-gradient(120% 80% at 50% 110%, transparent 62%, rgba(0,0,0,.16));
+  }
+}
+
+/* Glassy navbar */
+.app-nav{
+  background: color-mix(in oklab, var(--surface) 78%, transparent);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border-bottom: 1px solid color-mix(in oklab, var(--line) 75%, transparent);
+  box-shadow: var(--shadow-1);
+}
+
+/* Gradient text for the hero "Done." */
+.text-warm-gradient{
+  background: linear-gradient(90deg,
+    color-mix(in oklab, var(--brand) 95%, #fff 5%),
+    color-mix(in oklab, var(--bg-lobeL, #FFB06F) 85%, var(--surface) 15%),
+    color-mix(in oklab, var(--bg-lobeR, #B9865B) 85%, var(--surface) 15%)
+  );
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-color-scheme: dark){
+  .text-warm-gradient{
+    background: linear-gradient(90deg,
+      color-mix(in oklab, var(--brand) 90%, #000 10%),
+      /* ember → copper, avoids rose/wine */
+      color-mix(in oklab, #FF9854 85%, #000 15%),
+      color-mix(in oklab, #B06D3C 85%, #000 15%)
+    );
+  }
+}
+
+/* Fallback if color-mix not supported */
+@supports not (color: color-mix(in oklab, white 50%, black)){
+  .text-warm-gradient{
+    background: linear-gradient(90deg, #E06A34, #FFB06F, #B9865B);
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+  }
+}
+
+/* =======================================================
+   UTILITIES & COMPONENTS
+   ======================================================= */
+.container-narrow { max-width: 1000px; margin: 0 auto; padding: 0 1rem; }
+.container-wide   { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+.text-ink   { color: var(--ink); }
+.text-muted { color: var(--muted); }
+.bg-surface   { background: var(--surface); }
+.bg-surface-2 { background: var(--surface-2); }
+.border-line  { border-color: var(--line); }
+
+/* Card */
+.card{
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.25)) border-box;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+}
+
+/* Glass card */
+.card.glass{
+  background:
+    linear-gradient(to bottom,
+      color-mix(in oklab, #fff 72%, transparent),
+      color-mix(in oklab, #fff 62%, transparent)
+    ) padding-box,
+    linear-gradient(180deg, rgba(255,255,255,.75), rgba(0,0,0,.10)) border-box;
+  border:1px solid transparent; border-radius: var(--radius-lg);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 10px 40px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.35);
+  overflow:hidden;
+}
+.card.glass::after{
+  content:""; position:absolute; left:0; right:0; top:0; height:60px; pointer-events:none;
+  background: linear-gradient(180deg, rgba(255,255,255,.22), transparent);
+}
+@media (prefers-color-scheme: dark){
+  .card.glass{
+    background:
+      linear-gradient(to bottom,
+        color-mix(in oklab, #0E0A08 45%, transparent),
+        color-mix(in oklab, #0E0A08 38%, transparent)
+      ) padding-box,
+      linear-gradient(180deg, rgba(255,255,255,.12), rgba(0,0,0,.45)) border-box;
+    box-shadow: 0 12px 48px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .card.glass::after{ background: linear-gradient(180deg, rgba(255,255,255,.06), transparent); }
+}
+
+/* Inputs */
+.label{ display:block; margin-bottom:.35rem; font-size:.85rem; color:var(--muted); }
+.input{
+  width:100%; padding:.7rem .9rem; border-radius: var(--radius);
+  border:1px solid var(--line); background: var(--surface); color: var(--ink); outline:0;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.input:hover{ border-color: color-mix(in oklab, var(--line) 70%, var(--brand) 30%); }
+.input:focus{
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--focus) 35%, transparent);
+  border-color: color-mix(in oklab, var(--brand) 50%, var(--line) 50%);
+}
+.card.glass .input{
+  background: color-mix(in oklab, #fff 90%, transparent);
+  border-color: color-mix(in oklab, var(--line) 55%, #fff 25%);
+  color: var(--ink); caret-color: var(--ink);
+}
+
+/* Buttons */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+  padding:.65rem 1rem; border-radius: var(--radius);
+  border:1px solid var(--line);
+  background: var(--surface); color: var(--ink);
+  transition: background .15s, color .15s, border-color .15s, box-shadow .15s, transform .05s;
+}
+.btn:hover{ background: var(--surface-3); }
+.btn:active{ transform: translateY(1px); }
+.btn:focus-visible{ outline:none; box-shadow: 0 0 0 3px color-mix(in oklab, var(--focus) 35%, transparent); }
+
+.btn-primary{
+  border-color: transparent;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--brand) 90%, #fff 10%), var(--brand));
+  color: var(--accent-ink);
+  box-shadow: 0 6px 24px color-mix(in oklab, var(--brand) 20%, transparent);
+}
+.btn-primary:hover{ background: var(--brand-hover); }
+.btn-cta{
+  border:0; color:var(--accent-ink);
+  background: linear-gradient(180deg,
+    color-mix(in oklab, var(--brand) 96%, #fff 4%),
+    color-mix(in oklab, var(--brand) 88%, #000 12%)
+  );
+  box-shadow: 0 12px 32px color-mix(in oklab, var(--brand) 26%, transparent), inset 0 1px 0 rgba(255,255,255,.35);
+}
+
+/* Pills (tabs) */
+.pills{
+  display:inline-flex; gap:8px; padding:6px; border-radius:999px;
+  background: color-mix(in oklab, var(--surface) 45%, transparent);
+  border:1px solid color-mix(in oklab, var(--line) 60%, transparent);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  box-shadow: var(--shadow-1);
+}
+.pill{
+  appearance:none; border:1px solid transparent; border-radius:999px; height:36px; padding:0 14px;
+  display:inline-flex; align-items:center; justify-content:center; font-size:.9rem;
+  color: color-mix(in oklab, var(--ink) 82%, transparent);
+  background: color-mix(in oklab, var(--surface) 35%, transparent);
+  transition: background .15s, color .15s, box-shadow .15s, border-color .15s;
+}
+.pill:hover{ background: color-mix(in oklab, var(--surface) 50%, transparent); }
+.pill:focus-visible{ outline:none; box-shadow: 0 0 0 3px color-mix(in oklab, var(--focus) 38%, transparent); }
+
+/* Badges (optional) */
+.badge{
+  display:inline-flex; align-items:center; gap:.35rem; padding:.2rem .6rem; font-size:11px;
+  border-radius:.75rem; background: var(--surface-3); border:1px solid var(--line); color: var(--ink);
+}
+.badge-low{    background: color-mix(in oklab, var(--brand) 14%, transparent); }
+.badge-medium{ background: color-mix(in oklab, var(--brand) 24%, transparent); }
+.badge-high{   background: color-mix(in oklab, var(--brand) 34%, transparent); }
+
+/* =======================
+   Light mode — airy CTAs
+   ======================= */
+@media (prefers-color-scheme: light){
+  /* (Optional) gently brighten the brand tone just in light mode */
+  :root{
+    --brand:       #F1996B;  /* softer peach */
+    --brand-hover: #F5A97F;  /* hover */
+    --accent-ink:  #1E1917;  /* dark text on peach */
+  }
+
+  /* Primary buttons (works for both .btn-primary and .btn-cta) */
+  .btn-primary,
+  .btn-cta{
+    color: var(--ink);
+    border: 1px solid color-mix(in oklab, var(--brand) 28%, #fff 72%);
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--brand) 65%, #fff 35%),
+        color-mix(in oklab, var(--brand) 55%, #fff 45%)
+      );
+    box-shadow: 0 6px 16px color-mix(in oklab, var(--brand) 18%, transparent);
+  }
+  .btn-primary:hover,
+  .btn-cta:hover{
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--brand-hover) 70%, #fff 30%),
+        color-mix(in oklab, var(--brand-hover) 60%, #fff 40%)
+      );
+    border-color: color-mix(in oklab, var(--brand-hover) 32%, #fff 68%);
+  }
+
+  /* Segmented pills — lighter, less “filled” */
+  .pills{
+    background: color-mix(in oklab, var(--surface) 70%, transparent);
+    border-color: color-mix(in oklab, var(--line) 55%, transparent);
+  }
+  .pill{
+    background: color-mix(in oklab, var(--surface) 80%, transparent);
+    color: color-mix(in oklab, var(--ink) 85%, transparent);
+  }
+  .pill.is-active{
+    color: var(--ink);
+    background: color-mix(in oklab, var(--brand) 20%, #fff 80%);
+    border-color: color-mix(in oklab, var(--brand) 22%, #fff 78%);
+    box-shadow: 0 3px 10px color-mix(in oklab, var(--brand) 12%, transparent);
+  }
+}
+
+/* ================================
+   Light mode — punchier pill tabs
+   ================================ */
+@media (prefers-color-scheme: light){
+  /* tweakables if you want more/less depth later */
+  :root{
+    --pill-tint:   14%;  /* brand % in inactive pills */
+    --pill-active: 46%;  /* brand % in active pill    */
+  }
+
+  .pills{
+    background: color-mix(in oklab, var(--surface) 58%, transparent);
+    border-color: color-mix(in oklab, var(--line) 65%, transparent);
+  }
+
+  /* Inactive pill: subtle brand tint + clearer edge */
+  .pill{
+    background: color-mix(in oklab,
+                var(--brand) var(--pill-tint),
+                var(--surface) calc(100% - var(--pill-tint)));
+    border: 1px solid color-mix(in oklab, var(--brand) 22%, var(--line) 78%);
+    color: var(--ink);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  .pill:hover{
+    background: color-mix(in oklab,
+                var(--brand) calc(var(--pill-tint) + 6%),
+                var(--surface) calc(94% - var(--pill-tint)));
+    border-color: color-mix(in oklab, var(--brand) 28%, var(--line) 72%);
+  }
+
+  /* Active pill: noticeably stronger, still readable with dark text */
+  .pill.is-active{
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--brand) var(--pill-active), #fff calc(100% - var(--pill-active))),
+      color-mix(in oklab, var(--brand) calc(var(--pill-active) - 6%), #fff calc(106% - var(--pill-active)))
+    );
+    border-color: color-mix(in oklab, var(--brand) 38%, #fff 62%);
+    color: var(--ink);
+    box-shadow: 0 4px 14px color-mix(in oklab, var(--brand) 18%, transparent);
+  }
+}
+
+/* Fallback if color-mix isn't supported */
+@supports not (color: color-mix(in oklab, white 50%, black)) {
+  @media (prefers-color-scheme: light){
+    .pill{ background: rgba(240,134,82, .14); border-color: #ead9cf; }
+    .pill.is-active{ background: rgba(240,134,82, .46); border-color: #e2b39c; }
+  }
+}
+
+/* =========================
+   Header nav pills (light + dark)
+   ========================= */
+.nav-pill {
+  color: color-mix(in oklab, var(--ink) 85%, transparent);
+  border: 1px solid transparent;
+}
+.nav-pill:hover {
+  background: color-mix(in oklab, var(--surface) 12%, transparent);
+}
+.nav-pill.is-active {
+  background: color-mix(in oklab, var(--surface) 22%, transparent);
+  border-color: color-mix(in oklab, var(--line) 70%, transparent);
+  color: var(--ink);
+  box-shadow: 0 2px 10px rgba(0,0,0,.08);
+}
+/* Header nav rail (separate from section .pills) */
+.nav-group{
+  display:inline-flex;
+  gap:12px;
+  padding:6px;
+  border-radius:999px;
+  background: color-mix(in oklab, var(--surface) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--line) 60%, transparent);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+@media (prefers-color-scheme: dark){
+  .nav-group{
+    background: color-mix(in oklab, var(--surface) 26%, transparent);
+    border-color: color-mix(in oklab, var(--line) 65%, transparent);
+  }
+}
+@media (prefers-color-scheme: dark){
+  .nav-pill:hover {
+    background: color-mix(in oklab, var(--surface) 26%, transparent);
+  }
+  .nav-pill.is-active {
+    background: color-mix(in oklab, var(--surface) 35%, transparent);
+    border-color: color-mix(in oklab, var(--line) 55%, transparent);
+    color: var(--ink); /* stays readable on dark */
+    box-shadow: 0 2px 12px rgba(0,0,0,.50);
+  }
+}
+
+/* Section tabs — LIGHT mode (brand-tinted) */
+@media (prefers-color-scheme: light){
+  .pills .pill.is-active{
+    color: var(--ink);
+    background:
+      linear-gradient(180deg,
+        color-mix(in oklab, var(--brand) 65%, #fff 35%),
+        color-mix(in oklab, var(--brand) 55%, #fff 45%)
+      );
+    border-color: color-mix(in oklab, var(--brand) 28%, #fff 72%);
+    box-shadow: 0 3px 10px color-mix(in oklab, var(--brand) 12%, transparent);
+  }
+}
+
+/* Section tabs — DARK mode (espresso capsule to match header vibe) */
+@media (prefers-color-scheme: dark){
+  .pills .pill{
+    color: var(--ink);
+    background: color-mix(in oklab, #0E0A08 55%, transparent);
+    border: 1px solid color-mix(in oklab, var(--line) 70%, transparent);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  .pills .pill:hover{
+    background: color-mix(in oklab, #0E0A08 62%, transparent);
+    border-color: color-mix(in oklab, var(--line) 76%, transparent);
+  }
+  .pills .pill.is-active{
+    color: var(--ink);
+    background:
+      linear-gradient(180deg,
+        color-mix(in oklab, #5A4639 72%, transparent),
+        color-mix(in oklab, #46372D 82%, transparent)
+      );
+    border-color: color-mix(in oklab, #8A7362 40%, transparent);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.08),
+      0 10px 28px rgba(0,0,0,.55);
+  }
+}
+
+/* =========================
+   Section “pills” control (tabs)
+   — darker, non-white in dark mode
+   ========================= */
+
+@media (prefers-color-scheme: dark){
+  .pill{
+    color: var(--ink);
+    background: color-mix(in oklab, var(--surface) 22%, transparent);
+    border-color: color-mix(in oklab, var(--line) 60%, transparent);
+  }
+  .pill.is-active{
+    color: var(--ink);
+    background: color-mix(in oklab, var(--brand) 30%, var(--surface) 70%);
+    border-color: color-mix(in oklab, var(--brand) 35%, var(--line) 65%);
+    box-shadow: 0 6px 18px color-mix(in oklab, var(--brand) 18%, transparent);
+  }
+}
+
+/* If .pills ends up inside .pills, strip the outer styling */
+.pills .pills{
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* kill inner borders when a pill sits inside a pills group */
+
+.pills > .pill:not(.is-active):hover {
+  background: color-mix(in oklab, var(--surface) 50%, transparent);
+}
+
+/* ==== DARK MODE: make segment pills match the nav's active capsule ==== */
+@media (prefers-color-scheme: dark){
+  /* the whole pill rail */
+  .pills{
+    background: color-mix(in oklab, #0E0A08 86%, transparent);
+    border: 1px solid color-mix(in oklab, var(--line) 72%, transparent);
+    backdrop-filter: blur(10px) saturate(140%);
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+    box-shadow: var(--shadow-1);
+  }
+
+  /* each pill (inactive look) */
+  .pills .pill{
+    color: var(--ink); /* light text in dark mode */
+    background: color-mix(in oklab, #0E0A08 55%, transparent);
+    border: 1px solid color-mix(in oklab, var(--line) 70%, transparent);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  .pills .pill:hover{
+    background: color-mix(in oklab, #0E0A08 62%, transparent);
+    border-color: color-mix(in oklab, var(--line) 76%, transparent);
+  }
+
+  /* active pill — match the nav capsule vibe (espresso gradient) */
+  .pills .pill.is-active{
+    color: var(--ink);
+    background:
+      linear-gradient(180deg,
+        color-mix(in oklab, #5A4639 72%, transparent),
+        color-mix(in oklab, #46372D 82%, transparent)
+      );
+    border-color: color-mix(in oklab, #8A7362 40%, transparent);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.08),
+      0 10px 28px rgba(0,0,0,.55);
+  }
+}
+
+/* Header nav rail (separate from section .pills) */
+.nav-group{
+  display:inline-flex; gap:12px; padding:6px; border-radius:9999px;
+  background: color-mix(in oklab, var(--surface) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--line) 60%, transparent);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+@media (prefers-color-scheme: dark){
+  .nav-group{
+    background: color-mix(in oklab, var(--surface) 26%, transparent);
+    border-color: color-mix(in oklab, var(--line) 65%, transparent);
+  }
+}
+
+/* Header nav items */
+.nav-pill{
+  display:inline-flex; align-items:center; justify-content:center;
+  height:38px; padding:0 18px; border-radius:9999px;
+  border:1px solid transparent;
+  font-weight:500; line-height:1; text-decoration:none;
+  color: color-mix(in oklab, var(--ink) 85%, transparent);
+  transition: background .15s, color .15s, border-color .15s, box-shadow .15s;
+}
+.nav-pill:hover{ background: color-mix(in oklab, var(--surface) 14%, transparent); }
+.nav-pill:focus-visible{ outline:none; box-shadow: 0 0 0 3px color-mix(in oklab, var(--focus) 35%, transparent); }
+
+/* Active look — light mode */
+.nav-pill.is-active{
+  background: color-mix(in oklab, var(--surface) 26%, transparent);
+  border-color: color-mix(in oklab, var(--line) 65%, transparent);
+  color: var(--ink);
+  box-shadow: 0 6px 18px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.15);
+}
+
+/* Active look — dark mode (creamy capsule) */
+@media (prefers-color-scheme: dark){
+  .nav-pill.is-active{
+    background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.90));
+    color: var(--accent-ink);
+    border-color: transparent;
+    box-shadow: 0 12px 30px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .nav-pill:hover{ background: color-mix(in oklab, var(--surface) 30%, transparent); }
+}
+
+/* =========================
+   Final polish utilities
+   ========================= */
+
+/* 1) Hover lift & press */
+.hover-lift { transition: transform .12s ease, box-shadow .18s ease; }
+.hover-lift:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+.pressable:active { transform: translateY(1px); }
+
+/* Make cards and primary buttons feel premium on hover */
+.card.hoverable { transition: transform .12s ease, box-shadow .18s ease; }
+.card.hoverable:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+.btn { transition: background .15s ease, border-color .15s ease, box-shadow .18s ease, transform .05s ease; }
+
+/* 2) Unified brand focus ring */
+:root { --ring: 0 0 0 3px color-mix(in oklab, var(--focus) 34%, transparent); }
+:focus-visible { outline: none; box-shadow: var(--ring); }
+.input:focus-visible, .btn:focus-visible, .pill:focus-visible, .nav-pill:focus-visible { box-shadow: var(--ring); }
+
+/* 3) Skeleton loaders */
+.skeleton {
+  position: relative; overflow: hidden; border-radius: 12px;
+  background: color-mix(in oklab, var(--surface) 85%, var(--line) 15%);
+}
+.skeleton::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg,
+    transparent, color-mix(in oklab, #fff 35%, transparent), transparent);
+  animation: shimmer 1.2s infinite;
+}
+@keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+/* 4) Soft dividers + section headers */
+.section-title { font-weight: 600; letter-spacing: .1px; }
+.section-sub { color: var(--muted); font-size: .9rem; }
+.hr {
+  height: 1px; background: color-mix(in oklab, var(--line) 70%, transparent);
+  border: 0; margin: 1rem 0;
+}
+
+/* 5) Glass intensity variants */
+.card.glass.glass--lite {
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  background:
+    linear-gradient(to bottom,
+      color-mix(in oklab, #fff 78%, transparent),
+      color-mix(in oklab, #fff 70%, transparent)
+    ) padding-box,
+    linear-gradient(180deg, rgba(255,255,255,.7), rgba(0,0,0,.08)) border-box;
+}
+.card.glass.glass--deep {
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  background:
+    linear-gradient(to bottom,
+      color-mix(in oklab, #fff 64%, transparent),
+      color-mix(in oklab, #fff 56%, transparent)
+    ) padding-box,
+    linear-gradient(180deg, rgba(255,255,255,.8), rgba(0,0,0,.12)) border-box;
+}
+
+/* 6) Pill micro-animations */
+.pill, .nav-pill { transition: background .12s ease, color .12s ease, transform .08s ease; }
+.pill:hover, .nav-pill:hover { transform: translateY(-1px); }
+
+/* 7) Icon-ready pills (keeps perfect spacing with/without icons) */
+.pill > .icon, .nav-pill > .icon { display: inline-flex; margin-right: .4rem; line-height: 0; }
+
+/* 8) Notice banners (success / warn / error) */
+.notice {
+  border-radius: 14px; padding: .65rem .8rem; font-size: .9rem; border: 1px solid transparent;
+}
+.notice-ok     { background: color-mix(in oklab, #8be0a7 16%, var(--surface)); border-color: color-mix(in oklab, #8be0a7 30%, var(--line)); color: #0f5132; }
+.notice-warn   { background: color-mix(in oklab, #ffd67a 16%, var(--surface)); border-color: color-mix(in oklab, #ffd67a 30%, var(--line)); color: #664d03; }
+.notice-error  { background: color-mix(in oklab, #ff8d8d 16%, var(--surface)); border-color: color-mix(in oklab, #ff8d8d 30%, var(--line)); color: #842029; }
+
+/* 9) Header shadow on scroll (works with a tiny class toggle) */
+.app-nav { transition: box-shadow .18s ease, background .18s ease, border-color .18s ease; }
+.app-nav.is-scrolled { box-shadow: 0 6px 22px rgba(0,0,0,.10); background: color-mix(in oklab, var(--surface) 82%, transparent); }
+
+/* 10) Tighten rhythm for forms & lists */
+.form-grid { display: grid; gap: .75rem; }
+.list-gap-tight > * + * { margin-top: .6rem; }
+
+/* 11) Soft shadows you referenced but may not have defined */
+.shadow-soft { box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 22px rgba(0,0,0,.06); }
+
+/* ===== Premium tokens ===== */
+:root{
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 420ms;
+  --ease-emph: cubic-bezier(.2,.7,0,1);
+  --radius-xl: 28px;
+  --shadow-amb: 0 12px 40px rgba(0,0,0,.12);
+  --shadow-key: 0 2px 0 rgba(255,255,255,.25) inset, 0 1px 0 rgba(0,0,0,.08) inset;
+}
+
+/* Gradient headline utility (use on a span) */
+.text-ember {
+  background: linear-gradient(90deg,
+    color-mix(in oklab, var(--brand) 95%, #fff 5%),
+    color-mix(in oklab, var(--brand-hover) 88%, #000 12%)
+  );
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@media (prefers-color-scheme: dark){
+  .text-ember{
+    background: linear-gradient(90deg,
+      color-mix(in oklab, #FFB37E 92%, #2b1200 8%),
+      color-mix(in oklab, #FFC690 85%, #2b1200 15%)
+    );
+  }
+}
+
+/* Button polish (hover lift + crisper press) */
+.btn { transition: transform var(--dur-1) var(--ease-emph), box-shadow var(--dur-2), background var(--dur-1), border-color var(--dur-1); }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); box-shadow: none; }
+.btn-sm{ padding:.5rem .75rem; border-radius: var(--radius-sm);}
+.btn-lg{ padding:.9rem 1.15rem; border-radius: var(--radius-lg); font-size:1.05rem; }
+
+/* Icon slots for buttons */
+.btn .icon{ width:1.1em; height:1.1em; }
+.btn .icon-left{ margin-right:.5rem; }
+.btn .icon-right{ margin-left:.5rem; }
+
+/* Nav underline micro-interaction */
+.nav-pill{ position:relative; transition: color var(--dur-1); }
+.nav-pill::after{
+  content:""; position:absolute; left:14px; right:14px; bottom:6px; height:2px;
+  background: color-mix(in oklab, var(--brand) 65%, #000 35%);
+  border-radius:2px; transform:scaleX(0); transform-origin:left;
+  transition: transform var(--dur-2) var(--ease-emph);
+}
+.nav-pill:hover::after, .nav-pill.is-active::after{ transform:scaleX(1); }
+
+/* Card hover depth + hairline */
+.card{ box-shadow: var(--shadow-1); transition: box-shadow var(--dur-2), transform var(--dur-2); }
+.card:hover{ box-shadow: var(--shadow-amb); transform: translateY(-1px); }
+.card{ box-shadow: var(--shadow-1), var(--shadow-key); }
+
+/* Pills – add focus ring harmony */
+.pill{ transition: background var(--dur-1), border-color var(--dur-1), box-shadow var(--dur-1), transform var(--dur-1); }
+.pill:active{ transform: translateY(1px); }
+
+/* Subtle section reveals */
+.reveal-y{ opacity:0; transform: translateY(8px) scale(.995); animation: revealY var(--dur-3) var(--ease-emph) forwards; }
+@keyframes revealY{ to{ opacity:1; transform: translateY(0) scale(1);} }
+
+/* Skeleton shimmer */
+.skeleton{ position:relative; overflow:hidden; background: color-mix(in oklab, var(--surface) 80%, var(--line) 20%); border-radius: var(--radius); }
+.skeleton::after{
+  content:""; position:absolute; inset:0; background:
+    linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+  transform: translateX(-100%); animation: shimmer 1200ms linear infinite;
+}
+@keyframes shimmer{ to{ transform: translateX(100%);} }
+/* === Quick-use helpers (drop-in) ==================================== */
+
+/* Gradient headline text */
+.text-ember{
+  background: linear-gradient(90deg, #E06A34 0%, #F1996B 48%, #FFB27D 100%);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent;
+}
+
+/* Button sizes */
+.btn-sm{ padding:.45rem .75rem; font-size:.875rem; border-radius: var(--radius-sm); }
+.btn-lg{ padding:.9rem 1.25rem; font-size:1.05rem; border-radius: var(--radius-lg); }
+
+/* Fade + lift in once on mount */
+.reveal-y{ opacity:0; transform:translateY(10px); animation:revealY .45s ease-out .05s forwards; }
+@keyframes revealY{ to{ opacity:1; transform:none; } }
+
+/* Skeleton placeholder */
+.skeleton{
+  position:relative; overflow:hidden; border-radius:var(--radius-lg);
+  background: color-mix(in oklab, var(--surface) 70%, var(--line) 30%);
+}
+.skeleton::after{
+  content:""; position:absolute; inset:0;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      color-mix(in oklab, #fff 50%, transparent) 45%,
+      transparent 90%);
+  transform: translateX(-100%);
+  animation: sheen 1.2s linear infinite;
+  opacity:.5;
+}
+@keyframes sheen{ to{ transform: translateX(100%); } }
+
+/* ============== Wheel picker ============== */
+.wheel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.wheel-col-wrap { position: relative; }
+.wheel-col-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 0 0 6px 6px;
+  letter-spacing: .04em;
+}
+.wheel-col {
+  height: 200px;                 /* shows ~5 rows */
+  overflow-y: auto;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid var(--line);
+  scrollbar-width: none;         /* Firefox */
+}
+.wheel-col::-webkit-scrollbar { display: none; }  /* WebKit */
+
+.wheel-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.wheel-focus-bar {
+  position: absolute;
+  left: 8px; right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 12px;
+  border: 1px solid var(--ink);
+  opacity: .14;
+  pointer-events: none;
+}
+.wheel-fade-top,
+.wheel-fade-bottom {
+  position: absolute;
+  left: 0; right: 0;
+  height: 42px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.9), rgba(255,255,255,0));
+}
+.wheel-fade-top { top: 28px; }
+.wheel-fade-bottom {
+  bottom: 28px;
+  transform: rotate(180deg);
+}
+
+.wheel-arrows {
+  position: absolute;
+  right: 6px;
+  top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}

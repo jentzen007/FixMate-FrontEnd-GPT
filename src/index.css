@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Keep index.css Tailwind-only to avoid @apply errors with custom classes */
+html, body, #root { height: 100%; }
+.link-cta { color: var(--primary-600); font-weight: 500; }
+.link-cta:hover { color: var(--primary-700); text-decoration: underline; }
